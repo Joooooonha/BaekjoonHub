@@ -1,46 +1,54 @@
 import java.util.*;
 
-class Solution{
-    public int solution(int[][] maps){
-        int rows = maps.length;
-        int cols = maps[0].length;
+class Solution {
         
-        return bfs(maps, rows, cols);
-    }
-    
-    int bfs(int[][]maps, int rows, int cols){
+    public int solution(int[][] maps) {
         
-        Queue<int[]> q = new LinkedList<>();
+        int rowSize = maps.length;
+        int columnSize = maps[0].length;
         
-        int[][] distance = new int[rows][cols];
-        for(int[] row : distance) Arrays.fill(row, -1);
+        int[][] scans = new int[][]{{1, 0},
+                               {-1, 0},
+                               {0, 1},
+                               {0, -1}};
         
-        int[] dRow = new int[]{0,0,1,-1};
-        int[] dCol = new int[]{1,-1,0,0};
+        Queue<int[]> q = new ArrayDeque<>();
         
-        int[] cur = new int[]{0,0};
-        distance[0][0]=1;
-        q.offer(cur);
+        int[][] dist = new int [rowSize][columnSize];
         
+        for(int[] temp : dist){
+            Arrays.fill(temp, -1);
+        }
+        
+        int currentRow=0;
+        int currentCol=0;
         int nextRow;
         int nextCol;
+        int[] node = new int[2];
+        
+        dist[currentRow][currentCol]=1;
+        q.add(new int[]{0,0});
         while(!q.isEmpty()){
-            cur=q.poll().clone();
-    
-            for(int i=0; i<4; i++){
-                nextRow=cur[0]+dRow[i];
-                nextCol=cur[1]+dCol[i];
+            node = q.poll();
+            currentRow=node[0];
+            currentCol=node[1];
+            
+            for(int[] scan : scans){
+                nextRow=currentRow+scan[0];
+                nextCol=currentCol+scan[1];
                 
-                if(nextRow < 0 || nextRow >= rows || nextCol < 0 || nextCol >= cols) continue;
-                if(maps[nextRow][nextCol]==0) continue;
-                if(distance[nextRow][nextCol]!=-1) continue;
-                
-                distance[nextRow][nextCol] = distance[cur[0]][cur[1]]+1;
-                q.offer(new int[]{nextRow,nextCol});
-                
-                if(nextRow==rows-1 && nextCol==cols-1) return distance[rows-1][cols-1];
+                try{
+                    if(maps[nextRow][nextCol]!=1) continue;
+                    if(dist[nextRow][nextCol]!=-1) continue;
+                }
+                catch(ArrayIndexOutOfBoundsException e){
+                    continue;
+                }
+                dist[nextRow][nextCol]=dist[currentRow][currentCol]+1;
+                q.add(new int[]{nextRow, nextCol});
             }
         }
-        return -1;
+        
+        return dist[rowSize-1][columnSize-1];
     }
 }
