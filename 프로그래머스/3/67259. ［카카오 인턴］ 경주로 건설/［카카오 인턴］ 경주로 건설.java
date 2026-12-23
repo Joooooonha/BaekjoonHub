@@ -30,7 +30,7 @@ class Solution {
         
         while(!pq.isEmpty()){
             Block now = pq.poll();
-            if(now.row==size-1&&now.col==size-1) return now.cost;
+            
             for(int[] move : moves){
                 try{
                     Block next= new Block(now.row+move[0], now.col+move[1], 100);
